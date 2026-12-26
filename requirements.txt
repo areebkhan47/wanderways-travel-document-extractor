@@ -1,0 +1,5 @@
+reportlab
+Pillow
+Faker
+pydantic
+pytest
