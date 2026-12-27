@@ -1,4 +1,6 @@
 from datetime import date
+import json
+from pathlib import Path
 
 from generator.data_generator import (
     generate_records,
@@ -83,3 +85,60 @@ def test_ground_truth_matches_records():
     for record, label in zip(records, labels):
         for field in record:
             assert record[field] == label[field]
+
+def test_total_ground_truth_labels():
+    with open("labels/ground_truth.json", encoding="utf-8") as file:
+        labels = json.load(file)
+
+    assert len(labels) == 40
+
+
+def test_all_labels_have_existing_files():
+    with open("labels/ground_truth.json", encoding="utf-8") as file:
+        labels = json.load(file)
+
+    for label in labels:
+        assert Path(label["file_path"]).exists()
+
+
+def test_exactly_five_malformed_documents():
+    with open("labels/ground_truth.json", encoding="utf-8") as file:
+        labels = json.load(file)
+
+    malformed = [
+        label for label in labels
+        if label["file_status"] == "unreadable"
+    ]
+
+    assert len(malformed) == 5
+
+
+def test_malformed_documents_have_null_extraction_fields():
+    with open("labels/ground_truth.json", encoding="utf-8") as file:
+        labels = json.load(file)
+
+    extraction_fields = [
+        "invoice_number",
+        "supplier_name",
+        "booking_reference",
+        "issue_date",
+        "travel_start_date",
+        "travel_end_date",
+        "passenger_count",
+        "total_amount",
+        "currency",
+    ]
+
+    for label in labels:
+        if label["file_status"] == "unreadable":
+            for field in extraction_fields:
+                assert label[field] is None
+
+
+def test_all_ground_truth_ids_are_unique():
+    with open("labels/ground_truth.json", encoding="utf-8") as file:
+        labels = json.load(file)
+
+    ids = [label["document_id"] for label in labels]
+
+    assert len(ids) == len(set(ids))

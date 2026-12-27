@@ -7,8 +7,8 @@ import random
 
 CURRENCY_SYMBOLS = {
     "USD": "$",
-    "EUR": "€",
-    "GBP": "£",
+    "EUR": "\u20ac",
+    "GBP": "\u00a3",
     "PKR": "Rs.",
     "AED": "AED",
 }

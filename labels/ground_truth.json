@@ -5,12 +5,14 @@
         "invoice_number": null,
         "supplier_name": "Horizon Holidays",
         "booking_reference": "WWB-299659",
-        "issue_date": "2026-06-05",
-        "travel_start_date": "2026-08-11",
-        "travel_end_date": "2026-08-25",
+        "issue_date": "2026-06-06",
+        "travel_start_date": "2026-08-12",
+        "travel_end_date": "2026-08-26",
         "passenger_count": 1,
         "total_amount": 620.11,
-        "currency": "PKR"
+        "currency": "PKR",
+        "file_path": "dataset/pdf/booking_forms/booking_01.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-011",
@@ -18,12 +20,14 @@
         "invoice_number": "INV-80010",
         "supplier_name": "Global Air Services",
         "booking_reference": "WWB-271339",
-        "issue_date": "2026-09-13",
-        "travel_start_date": "2026-12-10",
-        "travel_end_date": "2026-12-14",
+        "issue_date": "2026-09-14",
+        "travel_start_date": "2026-12-11",
+        "travel_end_date": "2026-12-15",
         "passenger_count": 4,
         "total_amount": 1990.36,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/invoices/invoice_01.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-015",
@@ -31,12 +35,14 @@
         "invoice_number": "INV-86622",
         "supplier_name": "Horizon Holidays",
         "booking_reference": "WWB-711878",
-        "issue_date": "2026-01-27",
-        "travel_start_date": "2026-04-12",
-        "travel_end_date": "2026-04-18",
+        "issue_date": "2026-01-28",
+        "travel_start_date": "2026-04-13",
+        "travel_end_date": "2026-04-19",
         "passenger_count": 4,
         "total_amount": 1905.68,
-        "currency": "EUR"
+        "currency": "EUR",
+        "file_path": "dataset/pdf/invoices/invoice_02.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-017",
@@ -44,12 +50,14 @@
         "invoice_number": "INV-60432",
         "supplier_name": "Horizon Holidays",
         "booking_reference": "WWB-724834",
-        "issue_date": "2026-06-06",
-        "travel_start_date": "2026-08-28",
-        "travel_end_date": "2026-08-31",
+        "issue_date": "2026-06-07",
+        "travel_start_date": "2026-08-29",
+        "travel_end_date": "2026-09-01",
         "passenger_count": 4,
         "total_amount": 2716.2,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/invoices/invoice_03.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-034",
@@ -57,12 +65,14 @@
         "invoice_number": null,
         "supplier_name": "Wander Tours Ltd",
         "booking_reference": "WWB-939482",
-        "issue_date": "2026-06-17",
-        "travel_start_date": "2026-07-01",
-        "travel_end_date": "2026-07-09",
+        "issue_date": "2026-06-18",
+        "travel_start_date": "2026-07-02",
+        "travel_end_date": "2026-07-10",
         "passenger_count": 1,
         "total_amount": 1355.98,
-        "currency": "EUR"
+        "currency": "EUR",
+        "file_path": "dataset/pdf/booking_forms/booking_02.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-010",
@@ -70,12 +80,14 @@
         "invoice_number": "INV-37460",
         "supplier_name": "Wander Tours Ltd",
         "booking_reference": "WWB-835911",
-        "issue_date": "2026-02-02",
-        "travel_start_date": "2026-03-28",
-        "travel_end_date": "2026-04-04",
+        "issue_date": "2026-02-03",
+        "travel_start_date": "2026-03-29",
+        "travel_end_date": "2026-04-05",
         "passenger_count": 6,
         "total_amount": 3292.97,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/invoices/invoice_04.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-030",
@@ -83,12 +95,14 @@
         "invoice_number": null,
         "supplier_name": "Skyline Travels",
         "booking_reference": "WWB-639131",
-        "issue_date": "2026-09-23",
-        "travel_start_date": "2026-10-04",
-        "travel_end_date": "2026-10-11",
+        "issue_date": "2026-09-24",
+        "travel_start_date": "2026-10-05",
+        "travel_end_date": "2026-10-12",
         "passenger_count": 2,
         "total_amount": 1500.61,
-        "currency": "PKR"
+        "currency": "PKR",
+        "file_path": "dataset/pdf/booking_forms/booking_03.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-012",
@@ -96,12 +110,14 @@
         "invoice_number": "INV-52504",
         "supplier_name": "Skyline Travels",
         "booking_reference": "WWB-340174",
-        "issue_date": "2026-10-08",
-        "travel_start_date": "2026-11-12",
-        "travel_end_date": "2026-11-24",
+        "issue_date": "2026-10-09",
+        "travel_start_date": "2026-11-13",
+        "travel_end_date": "2026-11-25",
         "passenger_count": 1,
         "total_amount": 4054.47,
-        "currency": "PKR"
+        "currency": "PKR",
+        "file_path": "dataset/pdf/invoices/invoice_05.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-009",
@@ -109,12 +125,14 @@
         "invoice_number": "INV-59823",
         "supplier_name": "Wander Tours Ltd",
         "booking_reference": "WWB-575435",
-        "issue_date": "2026-10-07",
-        "travel_start_date": "2026-11-12",
-        "travel_end_date": "2026-11-15",
+        "issue_date": "2026-10-08",
+        "travel_start_date": "2026-11-13",
+        "travel_end_date": "2026-11-16",
         "passenger_count": 6,
         "total_amount": 4195.44,
-        "currency": "EUR"
+        "currency": "EUR",
+        "file_path": "dataset/pdf/invoices/invoice_06.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-023",
@@ -122,12 +140,14 @@
         "invoice_number": null,
         "supplier_name": "Wander Tours Ltd",
         "booking_reference": "WWB-351083",
-        "issue_date": "2026-07-09",
-        "travel_start_date": "2026-07-30",
-        "travel_end_date": "2026-08-06",
+        "issue_date": "2026-07-10",
+        "travel_start_date": "2026-07-31",
+        "travel_end_date": "2026-08-07",
         "passenger_count": 1,
         "total_amount": 1318.23,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/booking_forms/booking_04.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-031",
@@ -135,12 +155,14 @@
         "invoice_number": null,
         "supplier_name": "Global Air Services",
         "booking_reference": "WWB-858490",
-        "issue_date": "2026-07-24",
-        "travel_start_date": "2026-08-27",
-        "travel_end_date": "2026-09-06",
+        "issue_date": "2026-07-25",
+        "travel_start_date": "2026-08-28",
+        "travel_end_date": "2026-09-07",
         "passenger_count": 5,
         "total_amount": 2944.63,
-        "currency": "EUR"
+        "currency": "EUR",
+        "file_path": "dataset/pdf/booking_forms/booking_05.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-026",
@@ -148,12 +170,14 @@
         "invoice_number": null,
         "supplier_name": "Elite Travel Solutions",
         "booking_reference": "WWB-891952",
-        "issue_date": "2026-07-30",
-        "travel_start_date": "2026-09-29",
-        "travel_end_date": "2026-10-04",
+        "issue_date": "2026-07-31",
+        "travel_start_date": "2026-09-30",
+        "travel_end_date": "2026-10-05",
         "passenger_count": 6,
         "total_amount": 3495.86,
-        "currency": "GBP"
+        "currency": "GBP",
+        "file_path": "dataset/pdf/booking_forms/booking_06.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-035",
@@ -161,12 +185,14 @@
         "invoice_number": null,
         "supplier_name": "Global Air Services",
         "booking_reference": "WWB-542374",
-        "issue_date": "2026-08-10",
-        "travel_start_date": "2026-10-24",
-        "travel_end_date": "2026-11-02",
+        "issue_date": "2026-08-11",
+        "travel_start_date": "2026-10-25",
+        "travel_end_date": "2026-11-03",
         "passenger_count": 2,
         "total_amount": 1500.94,
-        "currency": "EUR"
+        "currency": "EUR",
+        "file_path": "dataset/pdf/booking_forms/booking_07.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-020",
@@ -174,12 +200,14 @@
         "invoice_number": null,
         "supplier_name": "Global Air Services",
         "booking_reference": "WWB-632342",
-        "issue_date": "2026-01-30",
-        "travel_start_date": "2026-04-11",
-        "travel_end_date": "2026-04-25",
+        "issue_date": "2026-01-31",
+        "travel_start_date": "2026-04-12",
+        "travel_end_date": "2026-04-26",
         "passenger_count": 1,
         "total_amount": 4372.02,
-        "currency": "GBP"
+        "currency": "GBP",
+        "file_path": "dataset/pdf/booking_forms/booking_08.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-028",
@@ -187,12 +215,14 @@
         "invoice_number": null,
         "supplier_name": "Wander Tours Ltd",
         "booking_reference": "WWB-122056",
-        "issue_date": "2026-09-29",
-        "travel_start_date": "2026-11-03",
-        "travel_end_date": "2026-11-06",
+        "issue_date": "2026-09-30",
+        "travel_start_date": "2026-11-04",
+        "travel_end_date": "2026-11-07",
         "passenger_count": 5,
         "total_amount": 2836.52,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/booking_forms/booking_09.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-019",
@@ -200,12 +230,14 @@
         "invoice_number": null,
         "supplier_name": "Horizon Holidays",
         "booking_reference": "WWB-265840",
-        "issue_date": "2026-01-05",
-        "travel_start_date": "2026-01-26",
-        "travel_end_date": "2026-02-01",
+        "issue_date": "2026-01-06",
+        "travel_start_date": "2026-01-27",
+        "travel_end_date": "2026-02-02",
         "passenger_count": 4,
         "total_amount": 165.74,
-        "currency": "GBP"
+        "currency": "GBP",
+        "file_path": "dataset/pdf/booking_forms/booking_10.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-024",
@@ -213,12 +245,14 @@
         "invoice_number": null,
         "supplier_name": "Horizon Holidays",
         "booking_reference": "WWB-955662",
-        "issue_date": "2026-08-15",
-        "travel_start_date": "2026-09-01",
-        "travel_end_date": "2026-09-04",
+        "issue_date": "2026-08-16",
+        "travel_start_date": "2026-09-02",
+        "travel_end_date": "2026-09-05",
         "passenger_count": 1,
         "total_amount": 4893.22,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/booking_forms/booking_11.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-002",
@@ -226,12 +260,14 @@
         "invoice_number": "INV-87397",
         "supplier_name": "Horizon Holidays",
         "booking_reference": "WWB-133326",
-        "issue_date": "2026-02-06",
-        "travel_start_date": "2026-04-23",
-        "travel_end_date": "2026-04-26",
+        "issue_date": "2026-02-07",
+        "travel_start_date": "2026-04-24",
+        "travel_end_date": "2026-04-27",
         "passenger_count": 1,
         "total_amount": 604.42,
-        "currency": "EUR"
+        "currency": "EUR",
+        "file_path": "dataset/pdf/invoices/invoice_07.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-013",
@@ -239,12 +275,14 @@
         "invoice_number": "INV-37653",
         "supplier_name": "Elite Travel Solutions",
         "booking_reference": "WWB-852787",
-        "issue_date": "2026-12-06",
-        "travel_start_date": "2027-01-16",
-        "travel_end_date": "2027-01-19",
+        "issue_date": "2026-12-07",
+        "travel_start_date": "2027-01-17",
+        "travel_end_date": "2027-01-20",
         "passenger_count": 3,
         "total_amount": 1181.24,
-        "currency": "PKR"
+        "currency": "PKR",
+        "file_path": "dataset/pdf/invoices/invoice_08.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-033",
@@ -252,12 +290,14 @@
         "invoice_number": null,
         "supplier_name": "Horizon Holidays",
         "booking_reference": "WWB-589710",
-        "issue_date": "2026-03-20",
-        "travel_start_date": "2026-05-11",
-        "travel_end_date": "2026-05-19",
+        "issue_date": "2026-03-21",
+        "travel_start_date": "2026-05-12",
+        "travel_end_date": "2026-05-20",
         "passenger_count": 6,
         "total_amount": 412.73,
-        "currency": "USD"
+        "currency": "USD",
+        "file_path": "dataset/pdf/booking_forms/booking_12.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-022",
@@ -265,12 +305,14 @@
         "invoice_number": null,
         "supplier_name": "Elite Travel Solutions",
         "booking_reference": "WWB-100599",
-        "issue_date": "2026-03-25",
-        "travel_start_date": "2026-06-09",
-        "travel_end_date": "2026-06-23",
+        "issue_date": "2026-03-26",
+        "travel_start_date": "2026-06-10",
+        "travel_end_date": "2026-06-24",
         "passenger_count": 5,
         "total_amount": 1722.16,
-        "currency": "USD"
+        "currency": "USD",
+        "file_path": "dataset/pdf/booking_forms/booking_13.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-016",
@@ -278,12 +320,14 @@
         "invoice_number": "INV-21915",
         "supplier_name": "Skyline Travels",
         "booking_reference": "WWB-214975",
-        "issue_date": "2026-08-11",
-        "travel_start_date": "2026-10-22",
-        "travel_end_date": "2026-10-31",
+        "issue_date": "2026-08-12",
+        "travel_start_date": "2026-10-23",
+        "travel_end_date": "2026-11-01",
         "passenger_count": 2,
         "total_amount": 3193.11,
-        "currency": "PKR"
+        "currency": "PKR",
+        "file_path": "dataset/pdf/invoices/invoice_09.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-014",
@@ -291,12 +335,14 @@
         "invoice_number": "INV-70142",
         "supplier_name": "Global Air Services",
         "booking_reference": "WWB-377746",
-        "issue_date": "2026-07-24",
-        "travel_start_date": "2026-09-19",
-        "travel_end_date": "2026-10-01",
+        "issue_date": "2026-07-25",
+        "travel_start_date": "2026-09-20",
+        "travel_end_date": "2026-10-02",
         "passenger_count": 2,
         "total_amount": 1346.14,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/invoices/invoice_10.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-006",
@@ -304,12 +350,14 @@
         "invoice_number": "INV-55082",
         "supplier_name": "Elite Travel Solutions",
         "booking_reference": "WWB-377370",
-        "issue_date": "2026-03-30",
-        "travel_start_date": "2026-04-18",
-        "travel_end_date": "2026-04-25",
+        "issue_date": "2026-03-31",
+        "travel_start_date": "2026-04-19",
+        "travel_end_date": "2026-04-26",
         "passenger_count": 1,
         "total_amount": 3689.2,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/invoices/invoice_11.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-008",
@@ -317,12 +365,14 @@
         "invoice_number": "INV-19116",
         "supplier_name": "Skyline Travels",
         "booking_reference": "WWB-793384",
-        "issue_date": "2026-02-17",
-        "travel_start_date": "2026-05-08",
-        "travel_end_date": "2026-05-13",
+        "issue_date": "2026-02-18",
+        "travel_start_date": "2026-05-09",
+        "travel_end_date": "2026-05-14",
         "passenger_count": 2,
         "total_amount": 3899.38,
-        "currency": "USD"
+        "currency": "USD",
+        "file_path": "dataset/pdf/invoices/invoice_12.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-025",
@@ -330,12 +380,14 @@
         "invoice_number": null,
         "supplier_name": "Horizon Holidays",
         "booking_reference": "WWB-676510",
-        "issue_date": "2026-01-04",
-        "travel_start_date": "2026-01-27",
-        "travel_end_date": "2026-01-31",
+        "issue_date": "2026-01-05",
+        "travel_start_date": "2026-01-28",
+        "travel_end_date": "2026-02-01",
         "passenger_count": 2,
         "total_amount": 1435.52,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/booking_forms/booking_14.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-003",
@@ -343,12 +395,14 @@
         "invoice_number": "INV-13478",
         "supplier_name": "Elite Travel Solutions",
         "booking_reference": "WWB-308496",
-        "issue_date": "2026-01-03",
-        "travel_start_date": "2026-03-15",
-        "travel_end_date": "2026-03-26",
+        "issue_date": "2026-01-04",
+        "travel_start_date": "2026-03-16",
+        "travel_end_date": "2026-03-27",
         "passenger_count": 6,
         "total_amount": 3301.94,
-        "currency": "AED"
+        "currency": "AED",
+        "file_path": "dataset/pdf/invoices/invoice_13.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-001",
@@ -356,12 +410,14 @@
         "invoice_number": "INV-13278",
         "supplier_name": "Wander Tours Ltd",
         "booking_reference": "WWB-356787",
-        "issue_date": "2026-08-30",
-        "travel_start_date": "2026-11-26",
-        "travel_end_date": "2026-11-29",
+        "issue_date": "2026-08-31",
+        "travel_start_date": "2026-11-27",
+        "travel_end_date": "2026-11-30",
         "passenger_count": 2,
         "total_amount": 826.76,
-        "currency": "USD"
+        "currency": "USD",
+        "file_path": "dataset/pdf/invoices/invoice_14.pdf",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-027",
@@ -369,12 +425,14 @@
         "invoice_number": null,
         "supplier_name": "Wander Tours Ltd",
         "booking_reference": "WWB-559381",
-        "issue_date": "2026-03-12",
-        "travel_start_date": "2026-05-09",
-        "travel_end_date": "2026-05-21",
+        "issue_date": "2026-03-13",
+        "travel_start_date": "2026-05-10",
+        "travel_end_date": "2026-05-22",
         "passenger_count": 5,
         "total_amount": 2339.71,
-        "currency": "EUR"
+        "currency": "EUR",
+        "file_path": "dataset/png/booking_forms/booking_01.png",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-018",
@@ -382,12 +440,14 @@
         "invoice_number": null,
         "supplier_name": "Skyline Travels",
         "booking_reference": "WWB-814825",
-        "issue_date": "2026-01-06",
-        "travel_start_date": "2026-01-14",
-        "travel_end_date": "2026-01-26",
+        "issue_date": "2026-01-07",
+        "travel_start_date": "2026-01-15",
+        "travel_end_date": "2026-01-27",
         "passenger_count": 5,
         "total_amount": 3791.76,
-        "currency": "GBP"
+        "currency": "GBP",
+        "file_path": "dataset/png/booking_forms/booking_02.png",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-021",
@@ -395,12 +455,14 @@
         "invoice_number": null,
         "supplier_name": "Elite Travel Solutions",
         "booking_reference": "WWB-308573",
-        "issue_date": "2026-03-19",
-        "travel_start_date": "2026-06-15",
-        "travel_end_date": "2026-06-25",
+        "issue_date": "2026-03-20",
+        "travel_start_date": "2026-06-16",
+        "travel_end_date": "2026-06-26",
         "passenger_count": 2,
         "total_amount": 1963.48,
-        "currency": "EUR"
+        "currency": "EUR",
+        "file_path": "dataset/png/booking_forms/booking_03.png",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-004",
@@ -408,12 +470,14 @@
         "invoice_number": "INV-68878",
         "supplier_name": "Elite Travel Solutions",
         "booking_reference": "WWB-391704",
-        "issue_date": "2026-10-08",
-        "travel_start_date": "2026-12-07",
-        "travel_end_date": "2026-12-12",
+        "issue_date": "2026-10-09",
+        "travel_start_date": "2026-12-08",
+        "travel_end_date": "2026-12-13",
         "passenger_count": 1,
         "total_amount": 3830.22,
-        "currency": "EUR"
+        "currency": "EUR",
+        "file_path": "dataset/png/invoices/invoice_01.png",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-007",
@@ -421,12 +485,14 @@
         "invoice_number": "INV-20328",
         "supplier_name": "Elite Travel Solutions",
         "booking_reference": "WWB-407419",
-        "issue_date": "2026-03-21",
-        "travel_start_date": "2026-04-12",
-        "travel_end_date": "2026-04-20",
+        "issue_date": "2026-03-22",
+        "travel_start_date": "2026-04-13",
+        "travel_end_date": "2026-04-21",
         "passenger_count": 6,
         "total_amount": 3149.82,
-        "currency": "GBP"
+        "currency": "GBP",
+        "file_path": "dataset/png/invoices/invoice_02.png",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-029",
@@ -434,12 +500,14 @@
         "invoice_number": null,
         "supplier_name": "Skyline Travels",
         "booking_reference": "WWB-842225",
-        "issue_date": "2026-09-03",
-        "travel_start_date": "2026-10-08",
-        "travel_end_date": "2026-10-10",
+        "issue_date": "2026-09-04",
+        "travel_start_date": "2026-10-09",
+        "travel_end_date": "2026-10-11",
         "passenger_count": 6,
         "total_amount": 435.54,
-        "currency": "USD"
+        "currency": "USD",
+        "file_path": "dataset/png/booking_forms/booking_04.png",
+        "file_status": "valid"
     },
     {
         "document_id": "WW-005",
@@ -447,11 +515,88 @@
         "invoice_number": "INV-46421",
         "supplier_name": "Global Air Services",
         "booking_reference": "WWB-325772",
-        "issue_date": "2026-04-10",
-        "travel_start_date": "2026-06-10",
-        "travel_end_date": "2026-06-17",
+        "issue_date": "2026-04-11",
+        "travel_start_date": "2026-06-11",
+        "travel_end_date": "2026-06-18",
         "passenger_count": 3,
         "total_amount": 645.72,
-        "currency": "PKR"
+        "currency": "PKR",
+        "file_path": "dataset/png/invoices/invoice_03.png",
+        "file_status": "valid"
+    },
+    {
+        "document_id": "WW-MAL-001",
+        "document_type": "unknown",
+        "file_path": "dataset/malformed/broken_01.pdf",
+        "file_status": "unreadable",
+        "invoice_number": null,
+        "supplier_name": null,
+        "booking_reference": null,
+        "issue_date": null,
+        "travel_start_date": null,
+        "travel_end_date": null,
+        "passenger_count": null,
+        "total_amount": null,
+        "currency": null
+    },
+    {
+        "document_id": "WW-MAL-002",
+        "document_type": "unknown",
+        "file_path": "dataset/malformed/broken_02.pdf",
+        "file_status": "unreadable",
+        "invoice_number": null,
+        "supplier_name": null,
+        "booking_reference": null,
+        "issue_date": null,
+        "travel_start_date": null,
+        "travel_end_date": null,
+        "passenger_count": null,
+        "total_amount": null,
+        "currency": null
+    },
+    {
+        "document_id": "WW-MAL-003",
+        "document_type": "unknown",
+        "file_path": "dataset/malformed/broken_03.pdf",
+        "file_status": "unreadable",
+        "invoice_number": null,
+        "supplier_name": null,
+        "booking_reference": null,
+        "issue_date": null,
+        "travel_start_date": null,
+        "travel_end_date": null,
+        "passenger_count": null,
+        "total_amount": null,
+        "currency": null
+    },
+    {
+        "document_id": "WW-MAL-004",
+        "document_type": "unknown",
+        "file_path": "dataset/malformed/broken_04.png",
+        "file_status": "unreadable",
+        "invoice_number": null,
+        "supplier_name": null,
+        "booking_reference": null,
+        "issue_date": null,
+        "travel_start_date": null,
+        "travel_end_date": null,
+        "passenger_count": null,
+        "total_amount": null,
+        "currency": null
+    },
+    {
+        "document_id": "WW-MAL-005",
+        "document_type": "unknown",
+        "file_path": "dataset/malformed/broken_05.png",
+        "file_status": "unreadable",
+        "invoice_number": null,
+        "supplier_name": null,
+        "booking_reference": null,
+        "issue_date": null,
+        "travel_start_date": null,
+        "travel_end_date": null,
+        "passenger_count": null,
+        "total_amount": null,
+        "currency": null
     }
 ]
