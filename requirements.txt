@@ -3,3 +3,5 @@ Pillow
 Faker
 pydantic
 pytest
+requests
+pdfplumber

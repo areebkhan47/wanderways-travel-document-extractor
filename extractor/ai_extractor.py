@@ -1,0 +1,87 @@
+import json
+import requests
+
+OLLAMA_URL = "http://localhost:11434/api/generate"
+MODEL_NAME = "qwen2.5:1.5b"
+
+
+EXTRACTION_PROMPT = """
+You are a travel document data extraction assistant.
+
+Extract information from the document text.
+
+Return ONLY one valid JSON object.
+
+Follow these rules:
+1. Include all nine required fields.
+2. Never invent missing information.
+3. Use null for missing values.
+4. Dates must use YYYY-MM-DD format.
+5. passenger_count must be an integer.
+6. total_amount must be a number.
+7. currency must be USD, EUR, GBP, PKR, or AED.
+8. invoice_number must be null for booking forms.
+9. Do not include explanations or markdown.
+
+Required JSON structure:
+
+{
+    "invoice_number": null,
+    "supplier_name": null,
+    "booking_reference": null,
+    "issue_date": null,
+    "travel_start_date": null,
+    "travel_end_date": null,
+    "passenger_count": null,
+    "total_amount": null,
+    "currency": null
+}
+
+Document text:
+
+{document_text}
+"""
+
+
+def extract_with_ai(document_text):
+
+    prompt = EXTRACTION_PROMPT.replace(
+    "{document_text}",
+    document_text
+    )
+
+    try:
+
+        response = requests.post(
+            OLLAMA_URL,
+            json={
+                "model": MODEL_NAME,
+                "prompt": prompt,
+                "stream": False,
+                "format": "json",
+                "options": {
+                    "temperature": 0
+                }
+            },
+            timeout=120
+        )
+
+        response.raise_for_status()
+
+        result = response.json()
+
+        extracted_text = result["response"]
+
+        extracted_data = json.loads(extracted_text)
+
+        return extracted_data
+
+    except requests.RequestException as error:
+        raise RuntimeError(
+            f"Ollama connection error: {error}"
+        )
+
+    except (json.JSONDecodeError, KeyError, TypeError) as error:
+        raise RuntimeError(
+            f"Invalid JSON response from AI model: {error}"
+        )
