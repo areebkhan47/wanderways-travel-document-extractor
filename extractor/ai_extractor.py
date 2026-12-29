@@ -22,6 +22,13 @@ Follow these rules:
 7. currency must be USD, EUR, GBP, PKR, or AED.
 8. invoice_number must be null for booking forms.
 9. Do not include explanations or markdown.
+10. Carefully look for labels such as:
+    "Invoice Number", "Invoice No", or "Invoice #".
+11. If an invoice number is visible in the document,
+    extract its exact value. Do not return null.
+12. Only return null for invoice_number when the document
+    genuinely does not contain an invoice number,
+    such as a booking form.
 
 Required JSON structure:
 
