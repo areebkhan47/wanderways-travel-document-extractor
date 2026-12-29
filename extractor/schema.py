@@ -8,6 +8,7 @@ from pydantic import (
     Field,
     StrictInt,
     StrictStr,
+    field_serializer,
     model_validator,
 )
 
@@ -46,3 +47,7 @@ class TravelDocument(BaseModel):
             )
 
         return self
+
+    @field_serializer("total_amount")
+    def serialize_total_amount(self, value: Decimal) -> float:
+        return float(value)
