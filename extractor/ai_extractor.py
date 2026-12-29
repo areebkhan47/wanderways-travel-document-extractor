@@ -29,6 +29,23 @@ Follow these rules:
 12. Only return null for invoice_number when the document
     genuinely does not contain an invoice number,
     such as a booking form.
+13. IMPORTANT DATE INTERPRETATION RULES:
+
+    a. Numeric dates using slash or hyphen separators
+       follow DD/MM/YYYY or DD-MM-YYYY format.
+
+    b. For example:
+       10-07-2026 means 2026-07-10.
+       12/08/2026 means 2026-08-12.
+       04/01/2026 means 2026-01-04.
+       01-02-2026 means 2026-02-01.
+
+    c. Dates containing month names should be interpreted
+       according to the written month.
+
+    d. Always return dates in YYYY-MM-DD format.
+
+    e. Never interchange the day and month.
 
 Required JSON structure:
 

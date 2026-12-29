@@ -5,6 +5,7 @@ import sys
 from extractor.text_extractor import extract_text
 from extractor.ai_extractor import extract_with_ai
 from extractor.validator import validate_extracted_data
+from extractor.date_parser import extract_and_normalize_dates
 
 
 def process_document(file_path):
@@ -19,6 +20,12 @@ def process_document(file_path):
         print("Extracting information with AI...", file=sys.stderr)
 
         extracted_data = extract_with_ai(document_text)
+        
+        # Normalize dates using deterministic Python parsing
+        normalized_dates = extract_and_normalize_dates(document_text)
+
+        # Replace AI-generated dates with normalized dates
+        extracted_data.update(normalized_dates)
 
         # Step 3: Validate extracted information
         print("Validating extracted information...", file=sys.stderr)
