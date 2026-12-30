@@ -18,3 +18,16 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Log files
+*.log
+# Temporary investigation files
+dataset/*_crop.png
+test_ai_connection.py
+test_image_extraction.py
+test_pdf_extraction.py
