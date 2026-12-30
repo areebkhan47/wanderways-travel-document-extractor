@@ -20,7 +20,7 @@ def process_document(file_path):
         print("Extracting information with AI...", file=sys.stderr)
 
         extracted_data = extract_with_ai(document_text)
-        
+
         # Normalize dates using deterministic Python parsing
         normalized_dates = extract_and_normalize_dates(document_text)
 
@@ -57,7 +57,7 @@ def main():
 
     parser.add_argument(
         "file_path",
-        help="Path to the PDF document"
+        help="Path to the PDF or PNG document"
     )
 
     args = parser.parse_args()
