@@ -1,0 +1,59 @@
+{
+    "total_valid_documents": 35,
+    "successful_extractions": 34,
+    "completely_correct_documents": 34,
+    "field_accuracy": {
+        "invoice_number": {
+            "correct": 34,
+            "total": 35,
+            "accuracy_percent": 97.14
+        },
+        "supplier_name": {
+            "correct": 34,
+            "total": 35,
+            "accuracy_percent": 97.14
+        },
+        "booking_reference": {
+            "correct": 34,
+            "total": 35,
+            "accuracy_percent": 97.14
+        },
+        "issue_date": {
+            "correct": 34,
+            "total": 35,
+            "accuracy_percent": 97.14
+        },
+        "travel_start_date": {
+            "correct": 34,
+            "total": 35,
+            "accuracy_percent": 97.14
+        },
+        "travel_end_date": {
+            "correct": 34,
+            "total": 35,
+            "accuracy_percent": 97.14
+        },
+        "passenger_count": {
+            "correct": 34,
+            "total": 35,
+            "accuracy_percent": 97.14
+        },
+        "total_amount": {
+            "correct": 34,
+            "total": 35,
+            "accuracy_percent": 97.14
+        },
+        "currency": {
+            "correct": 34,
+            "total": 35,
+            "accuracy_percent": 97.14
+        }
+    },
+    "overall_field_accuracy_percent": 97.14,
+    "document_accuracy_percent": 97.14,
+    "total_processing_time_seconds": 492.26,
+    "average_processing_time_seconds": 14.06,
+    "inference_provider": "Local Ollama",
+    "api_cost": 0,
+    "api_cost_note": "No paid inference API is used. Electricity and local hardware costs are not included."
+}
