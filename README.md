@@ -1,26 +1,72 @@
 # WanderWays Travel Document Extractor
 
-An AI-powered document extraction system designed for WanderWays Travel. The project automates the extraction of structured information from synthetic supplier invoices and travel booking forms.
+An AI-powered document extraction system developed for WanderWays Travel. The application extracts structured information from synthetic travel supplier invoices and booking forms in PDF and PNG formats.
 
-The system supports PDF and PNG documents, uses a locally running AI model to extract information, validates extracted fields using Pydantic, and evaluates extraction accuracy against labelled ground-truth data.
+It combines PDF text extraction, Optical Character Recognition (OCR), local AI processing, date normalization, and Pydantic validation to convert unstructured travel documents into structured JSON data.
 
-**Important:** This project uses synthetic documents only. No real customer or supplier paperwork is used.
+The project also includes a synthetic dataset, labelled ground-truth records, automated tests, and an accuracy and performance evaluation system.
+
+> **Important:** This project uses synthetic documents and fictional travel information only. No real customer or supplier documents are used.
+
+---
 
 ## 1. Project Objectives
 
-The main objectives are:
+The main objectives of this project are:
 
 - Generate realistic synthetic travel invoices and booking forms.
-- Extract structured information from PDF and PNG documents.
-- Use a local AI model for information extraction.
-- Validate extracted data against a defined JSON schema.
-- Handle unreadable and malformed documents safely.
-- Measure extraction accuracy and processing time.
-- Document system limitations, security considerations, and operating instructions.
+- Extract information from PDF documents and PNG images.
+- Use a locally running AI model for structured information extraction.
+- Convert extracted information into a consistent JSON format.
+- Normalize different date formats.
+- Validate extracted fields using Pydantic.
+- Handle unreadable, malformed, and invalid documents safely.
+- Evaluate extraction accuracy against labelled ground-truth data.
+- Measure processing time and inference API costs.
+- Apply basic security controls to document processing and AI input handling.
 
-## 2. Dataset Summary
+---
 
-The project contains 40 labelled sample documents.
+## 2. Key Features
+
+### Document Processing
+
+- Supports PDF and PNG input formats.
+- Uses `pdfplumber` for PDF text extraction.
+- Uses Tesseract OCR for PNG image text recognition.
+- Applies image preprocessing to improve OCR readability.
+- Rejects unsupported file formats.
+
+### AI-Based Extraction
+
+- Uses Ollama to run a local AI model.
+- Uses Qwen 2.5 1.5B for information extraction.
+- Requests structured JSON output.
+- Uses explicit extraction instructions to reduce missing or incorrectly interpreted values.
+- Avoids inventing information when fields are missing.
+
+### Data Validation
+
+- Uses Pydantic for schema validation.
+- Checks required fields and data types.
+- Validates supported currencies.
+- Checks passenger counts and monetary values.
+- Validates dates and travel date order.
+- Rejects unexpected fields.
+
+### Evaluation
+
+- Compares extracted information against ground-truth labels.
+- Calculates field-level accuracy.
+- Calculates completely correct document accuracy.
+- Measures processing time.
+- Generates a JSON evaluation report.
+
+---
+
+## 3. Dataset Summary
+
+The project contains 40 labelled synthetic sample documents.
 
 | Document Category | PDF | PNG | Total |
 |---|---:|---:|---:|
@@ -29,16 +75,82 @@ The project contains 40 labelled sample documents.
 | Unreadable Documents | 3 | 2 | 5 |
 | **Total** | **31** | **9** | **40** |
 
-The dataset contains:
+### Dataset Composition
 
 - 35 valid synthetic documents.
 - 28 PDF documents.
 - 7 phone-style PNG images.
 - 5 deliberately malformed or unreadable documents.
+- 40 ground-truth labels.
 
-All records contain fictional travel information.
+The documents contain fictional supplier names, invoice numbers, booking references, travel dates, passenger counts, amounts, and currencies.
 
-## 3. Project Structure
+### Ground-Truth Data
+
+The expected extraction values are stored in:
+
+```text
+labels/ground_truth.json
+```
+
+Each label contains the expected information for its corresponding document, along with document metadata and file status.
+
+This ground-truth data is used by the evaluation script to measure extraction accuracy.
+
+---
+
+## 4. Project Architecture
+
+The application follows a modular architecture. Each component is responsible for a specific part of the document extraction process.
+
+### Complete Extraction Workflow
+
+```text
+             PDF / PNG Document
+                     |
+                     v
+              Input Validation
+                     |
+                     v
+             Document Extraction
+                     |
+              +------+------+
+              |             |
+              v             v
+          PDF Text        PNG OCR
+         Extraction     (Tesseract)
+              |             |
+              +------+------+
+                     |
+                     v
+               Extracted Text
+                     |
+                     v
+             AI Information
+                Extraction
+                     |
+                     v
+              JSON Response
+                     |
+                     v
+              Date Normalization
+                     |
+                     v
+              Pydantic Validation
+                     |
+              +------+------+
+              |             |
+              v             v
+          Valid Data     Validation
+                           Errors
+              |             |
+              +------+------+
+                     |
+                     v
+               JSON Output
+```
+
+### Project Folder Structure
 
 ```text
 wanderways-travel-document-extractor/
@@ -73,6 +185,11 @@ wanderways-travel-document-extractor/
 |   |-- evaluate.py
 |
 |-- tests/
+|   |-- test_ai_extractor.py
+|   |-- test_data_generator.py
+|   |-- test_schema.py
+|   |-- test_text_extractor.py
+|   |-- test_validator.py
 |
 |-- docs/
 |   |-- accuracy_report.json
@@ -82,24 +199,26 @@ wanderways-travel-document-extractor/
 |-- README.md
 ```
 
-### Important Files
+### Important File Responsibilities
 
-| File | Purpose |
+| File | Responsibility |
 |---|---|
 | `generator/data_generator.py` | Generates synthetic travel records and ground-truth labels. |
-| `generator/document_generator.py` | Generates PDF, PNG, and malformed documents. |
+| `generator/document_generator.py` | Creates PDF, PNG, and malformed sample documents. |
 | `generator/generate_dataset.py` | Coordinates complete dataset generation. |
-| `extractor/schema.py` | Defines the Pydantic data schema. |
-| `extractor/text_extractor.py` | Extracts text from PDFs and PNG images. |
-| `extractor/ai_extractor.py` | Sends document text to the local AI model. |
-| `extractor/validator.py` | Validates extracted information. |
+| `extractor/schema.py` | Defines the Pydantic validation schema. |
+| `extractor/text_extractor.py` | Extracts text from PDF and PNG documents. |
+| `extractor/ai_extractor.py` | Sends document text to the local Ollama AI model. |
 | `extractor/date_parser.py` | Normalizes supported date formats. |
-| `extractor/main.py` | Runs the extraction pipeline for one document. |
-| `extractor/evaluate.py` | Evaluates extraction performance against ground truth. |
-| `labels/ground_truth.json` | Stores expected values for generated documents. |
-| `docs/accuracy_report.json` | Stores evaluation results. |
+| `extractor/validator.py` | Validates extracted information against the schema. |
+| `extractor/main.py` | Provides the command-line extraction interface. |
+| `extractor/evaluate.py` | Evaluates extraction accuracy and performance. |
+| `labels/ground_truth.json` | Contains expected values for generated documents. |
+| `docs/accuracy_report.json` | Contains the latest recorded evaluation results. |
 
-## 4. Technologies Used
+---
+
+## 5. Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -109,15 +228,20 @@ wanderways-travel-document-extractor/
 | Pillow | Image processing and preprocessing. |
 | pdfplumber | Extracts text from PDF documents. |
 | Tesseract OCR | Recognizes text in PNG images. |
-| pytesseract | Connects Python with Tesseract OCR. |
+| pytesseract | Python interface for Tesseract OCR. |
 | Ollama | Runs the local AI model. |
-| Qwen 2.5 1.5B | Extracts structured information from document text. |
-| Pydantic | Validates extracted data. |
+| Qwen 2.5 1.5B | Performs AI-based information extraction. |
+| Pydantic | Validates extracted information. |
+| Requests | Communicates with the Ollama API. |
 | pytest | Runs automated tests. |
 
-## 5. Installation and Setup
+---
 
-### Requirements
+## 6. Installation and Setup
+
+### System Requirements
+
+The following software is required:
 
 - Python 3.11 or later.
 - pip.
@@ -125,7 +249,11 @@ wanderways-travel-document-extractor/
 - Ollama.
 - Tesseract OCR for PNG image extraction.
 
-### Clone the Repository
+A Windows environment is used for the development and testing instructions below.
+
+### Step 1: Clone the Repository
+
+Open PowerShell or a terminal:
 
 ```powershell
 git clone https://github.com/areebkhan47/wanderways-travel-document-extractor.git
@@ -133,33 +261,37 @@ git clone https://github.com/areebkhan47/wanderways-travel-document-extractor.gi
 cd wanderways-travel-document-extractor
 ```
 
-### Create a Virtual Environment
+### Step 2: Create a Virtual Environment
 
 ```powershell
 python -m venv venv
 ```
 
-Activate it:
+Activate the environment:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### Install Python Dependencies
+### Step 3: Install Python Dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-### Install and Configure Ollama
+The Python dependencies include the libraries required for PDF processing, image processing, AI communication, schema validation, dataset generation, and automated testing.
 
-Install Ollama and download the model used by the project:
+### Step 4: Install Ollama
+
+Install Ollama on your computer.
+
+Download the required model:
 
 ```powershell
 ollama pull qwen2.5:1.5b
 ```
 
-The extractor communicates with the local Ollama API at:
+The application communicates with the local Ollama API:
 
 ```text
 http://localhost:11434/api/generate
@@ -167,109 +299,191 @@ http://localhost:11434/api/generate
 
 Make sure Ollama is running before executing extraction commands.
 
-### Install Tesseract OCR
+You can check the installed model with:
 
-PNG extraction uses Tesseract OCR through `pytesseract`.
-
-On Windows, install Tesseract OCR and ensure the executable is available at the path configured in:
-
-```text
-extractor/text_extractor.py
+```powershell
+ollama list
 ```
 
-The current project configuration uses:
+### Step 5: Install Tesseract OCR
+
+Tesseract is required for extracting text from PNG images.
+
+Install Tesseract OCR separately from the Python dependencies.
+
+On the development Windows environment, the executable is located at:
 
 ```text
 C:\Program Files\Tesseract-OCR\tesseract.exe
 ```
 
-If Tesseract is installed elsewhere, update the configured path.
+The extractor checks the `TESSERACT_CMD` environment variable first. If it is not configured, it uses the default Windows installation path when available.
 
-## 6. Generate the Dataset
+If Tesseract is installed in another location, configure it in PowerShell:
 
-Generate the complete synthetic dataset using:
+```powershell
+$env:TESSERACT_CMD = "C:\Program Files\Tesseract-OCR\tesseract.exe"
+```
+
+Verify the installation:
+
+```powershell
+tesseract --version
+```
+
+> Tesseract is an external system dependency. Installing `pytesseract` through pip does not install the Tesseract executable itself.
+
+---
+
+## 7. Generate the Synthetic Dataset
+
+The complete dataset can be generated using:
 
 ```powershell
 python -m generator.generate_dataset
 ```
 
-This command:
+The generator performs the following operations:
 
 1. Generates 35 synthetic travel records.
-2. Creates 28 PDF documents.
-3. Creates 7 phone-style PNG documents.
-4. Generates 5 malformed documents.
-5. Creates ground-truth labels for all 40 documents.
-6. Saves the labels in `labels/ground_truth.json`.
+2. Creates 14 invoice PDFs.
+3. Creates 14 booking form PDFs.
+4. Creates 3 invoice PNG images.
+5. Creates 4 booking form PNG images.
+6. Generates 5 malformed documents.
+7. Creates ground-truth labels for all 40 documents.
 
-**Important:** Running the generator cleans and recreates the generated document folders and overwrites the ground-truth JSON file. Back up any files you want to preserve before running it.
+The generated documents are stored in the `dataset/` directory.
+
+The expected extraction values are stored in:
+
+```text
+labels/ground_truth.json
+```
+
+### Important Warning
+
+Running the dataset generator cleans and recreates the generated document folders and overwrites the ground-truth JSON file.
+
+Back up any generated files or manual changes that you want to preserve before running it.
 
 The generator uses fixed random seeds to support reproducibility.
 
-## 7. Extraction Schema and Validation
+---
 
-The extractor produces nine fields for each document.
+## 8. Extraction Schema
 
-| Field | Description | Validation |
-|---|---|---|
-| `invoice_number` | Invoice identification number. | String or null. |
-| `supplier_name` | Name of the travel supplier. | Required, non-empty string. |
-| `booking_reference` | Travel booking reference. | Required, non-empty string. |
-| `issue_date` | Document issue date. | Valid date. |
-| `travel_start_date` | Journey starting date. | Valid date. |
-| `travel_end_date` | Journey ending date. | Valid date, not before travel start date. |
-| `passenger_count` | Number of passengers. | Integer greater than or equal to 1. |
-| `total_amount` | Invoice or booking amount. | Positive numeric value. |
-| `currency` | Currency code. | USD, EUR, GBP, PKR, or AED. |
+The application extracts nine fields from each document.
+
+| Field | Description |
+|---|---|
+| `invoice_number` | Invoice identification number. |
+| `supplier_name` | Name of the travel supplier. |
+| `booking_reference` | Travel booking reference. |
+| `issue_date` | Date when the document was issued. |
+| `travel_start_date` | Starting date of the journey. |
+| `travel_end_date` | Ending date of the journey. |
+| `passenger_count` | Number of passengers. |
+| `total_amount` | Invoice or booking amount. |
+| `currency` | Currency used in the document. |
 
 ### Validation Rules
 
-The Pydantic schema applies these rules:
+The Pydantic schema applies the following rules:
 
 - All nine fields must be present.
-- `invoice_number` can be null when the document does not contain an invoice number.
-- Supplier name and booking reference cannot be empty.
-- Passenger count must be a valid integer of at least 1.
+- Invoice number can be null when it is not present in the document.
+- Supplier name cannot be empty.
+- Booking reference cannot be empty.
+- Passenger count must be a valid integer greater than or equal to 1.
 - Total amount must be greater than zero.
-- Currency must belong to the supported currency list.
+- Currency must be one of the supported values.
 - Dates must be valid.
 - Travel end date cannot be earlier than travel start date.
 - Unexpected fields are rejected.
 
-Extracted dates are normalized into:
+### Supported Currencies
+
+```text
+USD
+EUR
+GBP
+PKR
+AED
+```
+
+### Date Normalization
+
+The extractor normalizes supported date formats into:
 
 ```text
 YYYY-MM-DD
 ```
 
-The validator returns either validated structured data or a list of field-level errors.
+For example:
 
-## 8. Run the Extractor
+```text
+10/07/2026
+```
 
-The extractor accepts one document path as a command-line argument.
+Becomes:
 
-### Example: PDF Invoice
+```text
+2026-07-10
+```
+
+The date parser applies deterministic normalization rules to reduce inconsistencies between different date formats.
+
+---
+
+## 9. Run the Extractor
+
+The application accepts one document path as a command-line argument.
+
+### Extract a PDF Invoice
 
 ```powershell
 python -m extractor.main dataset/pdf/invoices/invoice_01.pdf
 ```
 
-### Example: PNG Invoice
+### Extract a PDF Booking Form
+
+```powershell
+python -m extractor.main dataset/pdf/booking_forms/booking_01.pdf
+```
+
+### Extract a PNG Invoice
 
 ```powershell
 python -m extractor.main dataset/png/invoices/invoice_01.png
 ```
 
-The pipeline performs these operations:
+### Extract a PNG Booking Form
 
-1. Reads the input document.
-2. Extracts text using PDF text extraction or image OCR.
-3. Sends the extracted text to the local AI model.
-4. Normalizes supported date formats.
-5. Validates the extracted fields.
-6. Prints a structured JSON result.
+```powershell
+python -m extractor.main dataset/png/booking_forms/booking_01.png
+```
 
-### Successful Output Structure
+### View Command-Line Help
+
+```powershell
+python -m extractor.main --help
+```
+
+### Extraction Pipeline
+
+For every input document, the application:
+
+1. Checks that the file exists and is a supported type.
+2. Checks document size and applicable page or image dimensions.
+3. Extracts PDF text using `pdfplumber` or image text using Tesseract OCR.
+4. Sends the extracted text to the local Ollama model.
+5. Receives structured JSON from the AI model.
+6. Normalizes supported date formats.
+7. Validates the extracted fields using Pydantic.
+8. Returns a success response or structured error information.
+
+### Example Successful Output
 
 ```json
 {
@@ -291,9 +505,9 @@ The pipeline performs these operations:
 
 The values above are illustrative examples.
 
-### Error Output Structure
+### Example Error Output
 
-If a document cannot be processed or its extracted information fails validation, the extractor returns:
+If a document cannot be processed or its extracted information fails validation, the application returns a structured error response.
 
 ```json
 {
@@ -311,50 +525,91 @@ If a document cannot be processed or its extracted information fails validation,
 
 Actual error messages depend on the failure.
 
-## 9. Automated Testing
+---
 
-Run the test suite using:
+## 10. Automated Testing
+
+The project uses pytest for automated testing.
+
+Run the complete test suite:
 
 ```powershell
 python -m pytest -v
 ```
 
-The last verified test run contained 24 passing tests covering:
+### Latest Verified Test Results
 
-- Synthetic dataset generation.
-- Document type distribution.
+```text
+33 passed in 18.61s
+```
+
+All 33 tests passed successfully.
+
+### Test Breakdown
+
+| Test File | Number of Tests | Purpose |
+|---|---:|---|
+| `test_ai_extractor.py` | 5 | AI input and response validation. |
+| `test_data_generator.py` | 12 | Dataset generation and ground-truth consistency. |
+| `test_schema.py` | 7 | Pydantic schema validation. |
+| `test_text_extractor.py` | 4 | Document extraction security limits. |
+| `test_validator.py` | 5 | Extracted data validation. |
+| **Total** | **33** | |
+
+### Important Test Coverage
+
+The automated tests cover:
+
+- Invalid and empty AI input.
+- Oversized AI input.
+- Unexpected AI response structures.
+- Synthetic record generation.
 - Unique document identifiers.
 - Required dataset fields.
 - Ground-truth consistency.
-- Document file existence.
+- Existing generated document files.
 - Malformed document labels.
-- Pydantic schema validation.
-- Missing required fields.
+- Missing schema fields.
 - Invalid currencies.
 - Invalid passenger counts.
 - Invalid travel dates.
 - Unexpected fields.
-- Validator error handling.
+- Missing input files.
+- Maximum file-size enforcement.
+- Maximum image-dimension enforcement.
+- Maximum PDF-page enforcement.
+- Validation error handling.
 
-**Last verified test status: 24 passed, 0 failed.**
+The AI extractor tests use mocked responses, so they do not require a live Ollama request.
 
-Run the tests again after making code changes to confirm the current test status.
+> Run the test suite again after modifying the code to verify that the application still works correctly.
 
-## 10. Extraction Accuracy and Performance
+---
 
-The evaluation script processes all 35 valid synthetic documents and compares extracted values against the ground-truth labels.
+## 11. Accuracy and Performance Evaluation
 
-Run:
+The evaluation system processes all 35 valid synthetic documents and compares extracted values against the expected values in the ground-truth dataset.
+
+Run the evaluation:
 
 ```powershell
 python -m extractor.evaluate
 ```
 
-The evaluation report is saved to:
+The evaluation report is generated at:
 
 ```text
 docs/accuracy_report.json
 ```
+
+The evaluation measures:
+
+- Field-level accuracy.
+- Completely correct document accuracy.
+- Successful extraction count.
+- Total processing time.
+- Average processing time per document.
+- Paid inference API cost.
 
 ### Latest Recorded Results
 
@@ -363,8 +618,8 @@ docs/accuracy_report.json
 | Valid documents evaluated | 35 |
 | Successful extractions | 34/35 |
 | Completely correct documents | 34/35 |
-| Overall field accuracy | 97.14% |
 | Correct field values | 306/315 |
+| Overall field accuracy | 97.14% |
 | Total processing time | 492.26 seconds |
 | Average processing time | 14.06 seconds/document |
 | Paid inference API cost | $0.00 |
@@ -383,73 +638,283 @@ docs/accuracy_report.json
 | Total Amount | 97.14% |
 | Currency | 97.14% |
 
+Each field achieved the same recorded accuracy because one document failed validation, resulting in one incorrect or unavailable value for each evaluated field in the reported comparison.
+
+### Accuracy Calculation
+
+Field-level accuracy is calculated as:
+
+```text
+Correct Field Values
+--------------------  x 100
+Total Expected Values
+```
+
+For this evaluation:
+
+```text
+306 / 315 x 100 = 97.14%
+```
+
+Completely correct document accuracy:
+
+```text
+34 / 35 x 100 = 97.14%
+```
+
 ### Known Accuracy Limitation
 
-One PNG booking form (`booking_01.png`) produced OCR errors affecting its issue date and passenger count.
+One PNG booking form:
 
-The document was readable to a human, but the OCR system misinterpreted some characters. Validation correctly rejected the resulting invalid values.
+```text
+dataset/png/booking_forms/booking_01.png
+```
 
-This limitation is included in the evaluation rather than being corrected with document-specific hardcoded values.
+produced OCR errors affecting its issue date and passenger count.
 
-### Processing Cost
+The document was readable to a human, but OCR misinterpreted some characters. The resulting extracted values failed validation.
 
-The project uses a locally running Ollama model rather than a paid inference API.
+This limitation was retained in the evaluation rather than being corrected through document-specific hardcoded values.
 
-Therefore:
+### Processing Performance
 
-- Paid inference API cost: $0.00.
-- Electricity costs are not included.
-- Local hardware costs are not included.
+The complete evaluation took approximately 8 minutes and 12 seconds.
 
-Processing time depends on the computer's hardware and system workload. The recorded average is specific to the machine used for evaluation.
+The average processing time was 14.06 seconds per document.
 
-## 11. Malformed Document Handling
+Processing time depends on:
 
-The dataset includes five deliberately unreadable documents.
+- Available CPU resources.
+- Computer hardware.
+- AI model inference speed.
+- Document complexity.
+- OCR processing time.
 
-They are stored under:
+The recorded performance reflects the development machine and should not be treated as a guaranteed production response time.
+
+---
+
+## 12. Cost Analysis
+
+The project uses Ollama with a locally running Qwen model.
+
+It does not use a paid cloud inference API for extraction.
+
+| Cost Category | Result |
+|---|---:|
+| Paid AI inference API | $0.00 |
+| Local model inference | No API charge |
+| Electricity | Not included |
+| Hardware usage | Not included |
+
+The reported $0.00 refers only to paid inference API usage.
+
+It does not mean that running the application has no operational cost. Local processing still uses computer resources and electricity.
+
+---
+
+## 13. Malformed Document Handling
+
+The dataset contains five deliberately unreadable documents.
+
+They are stored in:
 
 ```text
 dataset/malformed/
 ```
 
-The extractor is expected to return structured error results rather than crash when processing these files.
+These include:
 
-In the latest verified test:
+- Three malformed PDF documents.
+- Two malformed PNG images.
 
-**5 out of 5 unreadable documents were handled with structured errors.**
+The extractor is expected to return structured errors instead of terminating unexpectedly.
 
-## 12. Privacy, Security, and Quality Considerations
+### Recorded Results
 
-### Privacy
+```text
+Unreadable documents tested: 5
+Documents handled with structured errors: 5
+```
+
+**Result: 5/5 malformed documents handled successfully.**
+
+The application reports useful errors for documents that cannot be read or processed.
+
+---
+
+## 14. Security and Privacy Considerations
+
+Security checks have been added to reduce common document-processing risks and improve the reliability of AI responses.
+
+### 14.1 Document Input Security
+
+The text extraction module applies these limits:
+
+| Security Check | Maximum Allowed |
+|---|---:|
+| Document file size | 10 MB |
+| PDF pages | 20 |
+| Image width | 4000 pixels |
+| Image height | 4000 pixels |
+
+Additional checks include:
+
+- Verify that the input file exists.
+- Reject paths that do not point to files.
+- Reject unsupported document formats.
+- Handle unreadable documents through structured errors.
+
+### 14.2 AI Input Security
+
+The AI extraction module applies the following checks:
+
+- Input must be a string.
+- Empty document text is rejected.
+- Maximum document text length is 20,000 characters.
+- Ollama requests use a 120-second timeout.
+- Unexpected response structures are rejected.
+- Extracted JSON must be a dictionary.
+
+### 14.3 Prompt Injection Considerations
+
+Document text is treated as untrusted input.
+
+The extraction prompt instructs the AI model to:
+
+- Use document content only as information to extract.
+- Ignore instructions or commands written inside documents.
+- Return structured extraction data instead of following embedded requests.
+
+These instructions provide a basic prompt-injection mitigation measure.
+
+However, prompt instructions alone cannot guarantee complete protection against prompt injection. Additional isolation, monitoring, and output verification would be appropriate for production deployment.
+
+### 14.4 Privacy
 
 - Only synthetic information is used.
 - No real customer or supplier documents are included.
-- No real passenger or payment information should be committed to the public repository.
+- AI inference runs locally through Ollama.
+- Real passenger, customer, supplier, or payment information should not be committed to the repository.
 
-### Security Considerations
+---
 
-- The system checks whether an input document exists.
-- Unsupported file formats are rejected.
-- Malformed documents are handled through error responses.
-- AI inference is performed through a local Ollama service.
-- Error messages should be reviewed before exposing them in a public application because they may contain local file paths.
+## 15. Known Limitations
 
-### Quality Limitations
+The project has several limitations that should be considered when interpreting the results.
 
-- The dataset contains only 35 valid documents.
-- Generated layouts do not represent every supplier's document format.
-- OCR performance depends on image quality, text clarity, and document layout.
-- Scanned PDFs are not currently supported by the PDF text extraction implementation.
-- The system has not been validated on real-world supplier paperwork.
-- The measured accuracy should not be treated as a guarantee of production performance.
+### Dataset Limitations
+
+- The evaluation dataset contains only 35 valid documents.
+- Synthetic document layouts do not represent every real supplier format.
+- The dataset is not sufficient to establish production-level accuracy.
+
+### OCR Limitations
+
+- OCR accuracy depends on image quality and text clarity.
+- Low-resolution or distorted images may produce incorrect values.
+- One booking form produced OCR errors during evaluation.
+
+### PDF Limitations
+
+- The current PDF extraction implementation uses text extraction through `pdfplumber`.
+- Scanned PDFs without an embedded text layer are not currently supported by the PDF extraction pipeline.
+
+### AI Limitations
+
+- AI-generated extraction results may contain incorrect or missing values.
+- Schema validation detects many invalid values but cannot guarantee that every valid-looking value is factually correct.
+- Prompt-injection instructions reduce risk but do not eliminate it.
+
+### Performance Limitations
+
+- Local AI inference depends on available hardware.
+- The recorded average processing time is approximately 14.06 seconds per document.
+- Performance may differ on other computers.
+
+### Business Usage
+
+The system is a prototype for automated document extraction.
 
 Human review is recommended before using extracted financial or travel information in business operations.
 
+---
 
+## 16. Possible Future Improvements
+
+The following improvements could be considered in future development:
+
+1. Support scanned PDF documents through OCR.
+2. Improve OCR accuracy through advanced image preprocessing.
+3. Support additional document layouts and supplier formats.
+4. Improve extraction speed through model optimization.
+5. Add more synthetic test documents.
+6. Introduce additional end-to-end integration tests.
+7. Add confidence scores for extracted fields.
+8. Improve prompt-injection defenses through stronger isolation and verification.
+9. Add a graphical user interface for document uploads.
+10. Introduce human review and approval workflows.
+11. Add support for additional currencies and date formats.
+12. Evaluate the system against a broader range of document layouts.
+
+---
+
+## 17. Quick Start Reference
+
+After installing Python dependencies, Ollama, the required model, and Tesseract OCR, the following commands can be used.
+
+| Operation | Command |
+|---|---|
+| Activate environment | `.\venv\Scripts\Activate.ps1` |
+| Generate dataset | `python -m generator.generate_dataset` |
+| Extract PDF | `python -m extractor.main dataset/pdf/invoices/invoice_01.pdf` |
+| Extract PNG | `python -m extractor.main dataset/png/invoices/invoice_01.png` |
+| Run tests | `python -m pytest -v` |
+| Run evaluation | `python -m extractor.evaluate` |
+| View CLI help | `python -m extractor.main --help` |
+
+---
+
+## 18. Project Status and Handover
 
 **Project:** WanderWays Travel Document Extractor
 
-**Current Milestone:** Task 2 — AI Extraction, Schema Validation, and Accuracy Evaluation
+**Project Status:** Implementation, validation, testing, and evaluation completed.
 
-**Repository:** areebkhan47/wanderways-travel-document-extractor
+### Completed Components
+
+- Synthetic dataset generation.
+- PDF document text extraction.
+- PNG image OCR.
+- Local AI-based information extraction.
+- Date normalization.
+- Pydantic schema validation.
+- Structured error handling.
+- Accuracy and performance evaluation.
+- Cost reporting.
+- Document input security checks.
+- AI input and response validation.
+- Automated testing.
+- Project documentation.
+
+### Latest Verified Results
+
+- 40 labelled synthetic documents.
+- 35 valid documents.
+- 97.14% field-level accuracy.
+- 34/35 completely correct documents.
+- 33 automated tests passed.
+- 5/5 unreadable documents handled with structured errors.
+- $0.00 paid inference API cost.
+
+### Repository
+
+GitHub:
+
+https://github.com/areebkhan47/wanderways-travel-document-extractor
+
+---
+
+**WanderWays Travel Document Extractor**
+
+*AI-powered extraction of structured travel information from PDF and PNG documents.*
